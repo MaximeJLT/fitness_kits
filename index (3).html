@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store Preview Kits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Inter:wght@400;500;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE soft, premium wellness store, taken from the bundle visuals: cream, powder blue, navy serif
+   IDEA the bundle guide made shoppable: rounded blue panels, navy "Main kit" / "Add-ons" headers, handwritten line
+   PICTURE product imagery in pastel rounded tiles; kit page = main kit panel + options + add-ons + total
+   COLOUR cream ground, navy ink, powder blue panels, dusty blue, blush pink accent
+   TYPE Libre Baskerville titles, Inter text, Caveat for one handwritten line
+   LAYOUT tabs Kits / Numbers; sport pills; kit grid; single products; kit page in two columns; stacks on phone */
+:root{color-scheme:light;--bg:#f7f2ea;--paper:#fffdf9;--ink:#1f3550;--mute:#6b7a8c;--blue:#dde7f1;--blue2:#c8d8ea;--dusty:#7d9cc0;--blush:#f1d5db;--sand:#ece2d4;--line:#e3dccf;--sale:#b0473f;--ok:#2f7a55;--bad:#b0473f}
+:root[data-theme=dark]{--bg:#141b24;--paper:#1b2430;--ink:#e8eef5;--mute:#9db0c4;--blue:#223246;--blue2:#2a3d55;--dusty:#8fb0d3;--blush:#4a2f38;--sand:#2c2a26;--line:#2c3a4b;--sale:#f0a29a;--ok:#86d3a9;--bad:#f0a29a;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141b24;--paper:#1b2430;--ink:#e8eef5;--mute:#9db0c4;--blue:#223246;--blue2:#2a3d55;--dusty:#8fb0d3;--blush:#4a2f38;--sand:#2c2a26;--line:#2c3a4b;--sale:#f0a29a;--ok:#86d3a9;--bad:#f0a29a;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Baskerville",Georgia,serif;font-weight:700;line-height:1.12;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(30px,4.4vw,44px)}h2{font-size:24px}h3{font-size:18px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--dusty);outline-offset:3px}
+.w{max-width:1160px;margin:0 auto;padding:0 max(5vw,16px)}
+.hand{font-family:Caveat,cursive;font-size:26px;color:var(--dusty);line-height:1.1}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;flex-wrap:wrap}
+.logo{font:700 22px "Libre Baskerville",serif}
+.tabs{display:flex;gap:6px;background:var(--blue);padding:4px;border-radius:999px}
+.tabs button{font-size:14px;padding:8px 18px;border-radius:999px;color:var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.tg{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.tg input{width:16px;height:16px;accent-color:#1f3550}
+.hero{padding-block:44px 20px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.hero p{color:var(--mute);margin-top:8px;max-width:52ch}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 28px}
+.pills button{padding:10px 20px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:14px;min-height:42px}
+.pills button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.band{background:var(--blue);border-radius:22px;padding:22px;margin-bottom:26px}
+.bh{display:inline-block;background:var(--ink);color:var(--paper);font:600 13px Inter,sans-serif;padding:7px 16px;border-radius:10px 10px 10px 10px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--paper);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:6px;text-align:left;border:1px solid transparent;transition:border-color .2s}
+.card:hover{border-color:var(--dusty)}
+.img{aspect-ratio:1/1;border-radius:12px;background:var(--sand);overflow:hidden;display:grid;place-items:center;color:var(--mute);font-size:12px}
+.img.b{background:var(--blue2)}.img.p{background:var(--blush)}
+.img img{width:100%;height:100%;object-fit:cover}
+.cn{font:700 16px/1.3 "Libre Baskerville",serif;margin-top:6px}
+.meta{font-size:13px;color:var(--mute)}
+.pr{font-size:14px;white-space:nowrap}
+.pr b{color:var(--sale);font-weight:600}.pr s{color:var(--mute);margin-left:6px}
+.m{display:none;font-size:12px;margin-left:8px;font-weight:600}.team .m{display:inline}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.empty{background:var(--paper);border-radius:18px;padding:22px;color:var(--mute)}
+.back{font-size:14px;color:var(--mute);margin:26px 0 14px}
+.kv{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px;align-items:start;padding-bottom:30px}
+.side{position:sticky;top:16px;display:flex;flex-direction:column;gap:12px}
+.side .img{aspect-ratio:4/5;border-radius:22px}
+.kt{background:var(--paper);border-radius:22px;padding:24px}
+.price{font-size:22px;margin:10px 0 0}.price b{color:var(--sale);font-weight:600}.price s{color:var(--mute);margin-left:10px;font-size:16px}
+.panel{background:var(--blue);border-radius:22px;padding:18px;margin-top:16px}
+.row{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:start;padding:10px;background:var(--paper);border-radius:14px;margin-top:8px}
+.row .img{border-radius:10px;font-size:0}
+.row .n{font-weight:600}
+.row .d{font-size:13px;color:var(--mute)}
+.row .v{white-space:nowrap;font-size:14px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.opts button{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);min-height:34px}
+.opts button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.why{font-size:13px;margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--blush)}
+.row.a{cursor:pointer}
+.row.a input{width:18px;height:18px;accent-color:#1f3550;margin-top:2px}
+.heavy{font-size:12px;color:var(--sale)}
+.total{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:var(--paper);border-radius:18px;padding:16px 20px;margin-top:16px}
+.total b{font:700 26px "Libre Baskerville",serif}
+.tm{display:none;font-size:13px;margin-top:10px;color:var(--mute)}.team .tm{display:block}
+.notes{display:none;margin-top:14px;font-size:14px;color:var(--mute)}.team .notes{display:block}
+.notes p{margin:0 0 6px}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--paper);border-radius:16px;overflow:hidden}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--paper);background:var(--ink);font-size:13px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;border-radius:16px}
+.foot{font-size:13px;color:var(--mute);margin:14px 0 0;max-width:80ch}
+footer{padding-block:50px 30px;text-align:center}
+.lvl{align-self:flex-start;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--blush);color:var(--ink);margin-top:6px}
+.gift{color:var(--ok);font-weight:600}
+.pills button:disabled{cursor:default}
+@media(max-width:900px){.grid,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.kv{grid-template-columns:minmax(0,1fr)}.side{position:static}.side .img{aspect-ratio:4/3}}
+@media(max-width:480px){.grid,.g4{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:44px minmax(0,1fr) auto}}
+</style>
+</head>
+<body>
+<header><div class="w top">
+  <div class="logo">Brand name</div>
+  <div class="tabs"><button data-tab="kits" aria-pressed="true">Kits</button><button data-tab="numbers" aria-pressed="false">Numbers</button></div>
+  <label class="tg"><input type="checkbox" id="team"> Team view</label>
+</div></header>
+<main class="w" id="app"></main>
+<footer><span class="hand">Move well. Feel good.</span></footer>
+<script>
+{
+// [name, price, cost, shipping, estimate?, short description]  · prices and costs from the Product Research Tool where it has them
+const P={
+pboard:['5-in-1 Foldable Pilates Reformer Board',119,32,18,1,'Space-saving reformer for core and full-body work.'],
+gsocks3:['Grip Socks (3 pairs)',25,2.5,5,0,'Stability and no slipping on the board or floor.'],
+sstrap:['Stretching Strap',16.99,1.25,7,0,'Deeper, controlled stretches.'],
+pball:['Mini Pilates Ball',12.99,1,5,1,'Extra resistance for core and toning.'],
+mcircle:['Pilates Magic Circle',20.99,3.41,7,1,'Tone inner thighs, arms and chest.'],
+wweights:['Wrist Weights',19.99,2.5,6,1,'Light resistance for a fuller workout.'],
+pguide:['Pilates Workout Guide',0,.3,0,0,'Structured routines for every piece.'],
+ymat:['Yoga Mat',34.99,6,10,1,'Non-slip mat for floor work.'],
+kneepad:['Yoga Knee Pad',18.99,1.69,5.99,1,'Cushions knees and wrists.'],
+doorstr:['Pilates Door Stretcher',15.99,1.8,6,1,'Deeper stretches at home.'],
+hweights:['Small Hand Weights',23.99,3,9,1,'Extra resistance for arms.'],
+booty:['Fabric Booty Bands',16.99,.58,4.85,1,'Glute activation, no rolling.'],
+latex:['Latex Resistance Band Set',31.99,10.98,3,0,'Vary intensity, full body.'],
+mgun:['Mini Massage Gun',49.99,2.81,7.69,0,'Relieves tension and soreness.'],
+mfoam:['Mini Foam Roller',15.99,1.5,6,1,'Loosens tight muscles.'],
+mballs:['Massage Balls',16.99,.35,7,0,'Targets trigger points.'],
+mstick:['Muscle Massage Stick',15.99,1.5,6,1,'Eases muscle knots.'],
+toesep:['Yoga Toe Separators',17.99,.26,2.21,0,'Comfort and toe alignment.'],
+acumat:['Acupressure Mat',29.99,4,8,1,'Relax and de-stress.'],
+ctowel:['Cooling Towel',9.99,.45,3,1,'Stay cool after the session.'],
+tproller:['Massage Trigger Point Roller',21.99,2.2,7,0,'Deep-tissue massage.'],
+coldpack:['Reusable Cold Pack Wrap',16.99,2,6,1,'Cool down sore spots.'],
+loopstr:['Loop Resistance Stretching Band',16.99,1.25,7,0,'Gentle rehab and mobility.'],
+ankleres:['Booty Ankle Resistance Band with Cuffs',19.99,2.5,6,1,'Targeted glute resistance.'],
+hipbelt:['Hip Thrust Belt (no weights)',29.99,5,8,1,'Supports hip thrusts and bridges.'],
+gguide:['Glute Workout Guide',0,.3,0,0,'Routines for every band and the belt.'],
+miniloops:['Mini Resistance Loops',10.99,1,4,1,'Warm-ups and variety.'],
+sliders:['Exercise Sliders',16.99,1.58,7,0,'Core, legs and sliding push-ups.'],
+pweights:['Premium Matching Weights (thrust belt)',48.99,8,18,1,'More load for advanced users.'],
+pushboard:['Designed Push-Up Board',29.99,4,9,1,'Push session by hand position; looks good on a desk.'],
+resA:['Resistance Tube Set + Door Anchor',26.99,5,8,1,''],resB:['Pedal / Sit-Up Trainer',19.99,2.07,7,0,''],
+gtrainer:['Grip Trainer with Counter',20.99,1.33,7,0,'Forearms and grip, progress you can see.'],
+rope:['Cordless Weighted Jump Rope',19.99,2.5,7,1,'Cardio indoors, no ceiling hits.'],
+hguide:['Home Workout Guide (card + QR)',0,.3,0,0,'One full-body routine using every piece.'],
+wwraps:['Wrist Wraps',12.99,1.2,4,1,'Wrist support on presses.'],
+belt:['Nylon Lifting Belt',29.99,6,8,1,'Core support for squats and deadlifts.'],
+gripA:['Silicone Lifting Grips',15.99,1.5,6,1,''],gripB:['Padded Grip Pads',30,3.5,7.6,0,''],
+strapA:['Padded Lasso Straps',19.99,2,7,1,''],strapB:['Figure-8 Lifting Straps',23.99,1.65,7,0,''],
+chalk:['Refillable Chalk Ball',10.99,1,4,1,'Dry hands, clean gym floor.'],
+ankle:['Cable Ankle Straps',20.99,3.33,7,1,'Kickbacks and abductions on the cable.'],
+hooks:['Weightlifting Hooks',15.99,1.8,6,1,'Grip-free heavy pulls.'],
+sweat:['Sweatband Set (wrist + head)',15.99,.88,7,0,'Sweat off your hands and face.'],
+bagA:['Gym Tote',22.99,4,7,1,''],bagB:['Gym Bag with Shoe Compartment',53.99,15,10,0,''],
+bottle:['Branded Water Bottle',20.99,2.5,8,1,'Goes with the bag, every day.'],
+sockA:['Grip Socks (1 pair)',9.99,.9,4,1,''],sockPair:['Grip Socks (1 pair)',12.99,.9,4,1,''],sockB:['Five-Toe Grip Socks',16.99,1.4,5.23,1,''],sockC:['Ballerina Grip Socks',25.99,8.26,3,0,''],
+overgrip:['Racket Overgrips',9.99,.6,3,1,'First step into court sports.'],
+yblocks:['Yoga Blocks (set of 2)',16.99,2.2,6,1,'Support in poses, any level.'],
+ystrap:['Yoga Strap',16.99,1.25,7,0,'Reach further in stretches.'],
+ycarry:['Mat Carry Strap',9.99,.8,3,1,'Carry the mat to class.'],
+yguide:['Yoga Flow Guide',0,.3,0,0,'Beginner to intermediate flows.'],
+ytowel:['Non-Slip Mat Towel',14.99,2,5,1,'Grip when the session gets hot.'],
+shaker:['Electric Shaker Bottle',27.99,3.19,9.96,0,''],abroller:['Smart Ab Roller',53.99,2.63,28.19,0,''],pushhandles:['Push-Up Handles',45,8,16.8,0,''],
+foam:['Foam Roller (full size)',21.99,2.2,7,0,''],massbelt:['Wireless Vibrating Massage Belt',22.99,2.6,7,0,''],pullbar:['Doorway Pull-Up Bar',41.99,7,15,1,'']};
+
+// options: one function, several versions, with who each version is for
+P.pboard[1]=179;
+P.shakerC=['Shaker Bottle',14.99,1.5,6,1,''];
+P.socks2=['Sport Crew Socks (2 pairs)',12.99,1.5,4,1,'Soft crew socks in the kit colours.'];
+P.pouch=['Wet/Dry Pouches (x2)',0,1.6,1,1,'Keep sweaty clothes and the towel apart in your bag.'];
+P.abroller=['Smart Ab Roller',54.99,27,4,0,''];
+P.bottle[0]='Water Bottle';P.bottle[5]='';
+P.gripA[5]='Protects from calluses, washable, thin feel on the bar.';P.gripB[5]='Thicker cushion that keeps its hold when hands sweat.';
+P.strapA[5]='Easy to learn and release, for every pulling move.';P.strapB[5]='Maximum lock for very heavy deadlifts and shrugs.';
+P.resA[5]='Door anchor and ankle straps: push, pull, legs and glutes.';P.resB[5]='One piece, ready in seconds, feet held for sit-ups.';
+
+// choices kept only where people pick a style, not a level
+const O={
+bag:{f:'Bag',v:['bagA','bagB'],why:{bagA:'Tote: light days, essentials only, part of the outfit.',bagB:'Gym bag: shoes in their own compartment and a change of clothes.'}},
+drink:{f:'Bottle',v:['bottle','shakerC'],why:{bottle:'Water bottle: for everyday hydration.',shakerC:'Shaker: for your protein after the gym.'}},
+sock:{f:'Socks',v:['sockA','sockB','sockC'],why:{sockA:'Grip socks, one pair: the all-rounder for Pilates, barre and deadlifts.',sockB:'Five-toe: more balance and toe control, loved in yoga and Pilates.',sockC:'Ballerina: the barre look, light and elegant.'}}};
+const SIZES={belt:['S','M','L','XL']};
+const KITS=[
+{id:'pstudio',cat:'Pilates',lvl:'Studio',name:'Studio Reformer Kit',price:249,line:'Move. Tone. Feel stronger.',hand:'Your complete Pilates & Barre kit',img:'img/kit-pilates.jpg',by:'Khushi',main:['pboard','gsocks3','sstrap','pball','mcircle','wweights','pguide'],adds:['kneepad','doorstr','hweights','booty','latex'],
+ notes:['The reformer board is the hero and also sells alone.','Kits like this usually sell around $250.','Board shipping about $10 to $20, accepted for this one bulky item.']},
+{id:'pstarter',cat:'Pilates',lvl:'Beginner',name:'Essential Starter Kit',price:149,line:'Mat-based sculpting for beginners.',hand:'Start your Pilates journey',img:'img/kit-starter.jpg',by:'Khushi',main:['ymat','mcircle','gsocks3','latex','sstrap','sliders','wweights'],adds:['kneepad','doorstr','hweights','booty'],
+ notes:['Same idea as the Studio kit with a mat instead of the board.','Latex set cost ($10.98) looks like a multipack: recheck.']},
+{id:'yoga',cat:'Yoga',name:'Yoga Flow Kit',price:89,line:'Find your flow, at home or in class.',hand:'Breathe. Stretch. Flow.',img:'img/kit-yoga.jpg',by:'Maxime',main:['ymat','yblocks','ystrap','kneepad','ycarry','yguide'],adds:[{o:'sock',d:'sockB'},'ytowel','toesep','mfoam'],
+ notes:['The mat is the hero: designed with alignment lines in our colours.','Blocks, strap and knee pad are what every beginner buys next.']},
+{id:'recovery',cat:'Recovery',name:'Recovery & Aftercare Kit',price:129,line:'Recover. Relax. Feel your best.',hand:'Relax & recover in style',img:'img/kit-recovery.jpg',by:'Khushi',main:['mgun','mfoam','mballs','mstick','toesep','acumat'],adds:['ctowel','tproller','coldpack','loopstr'],
+ notes:['For gym-goers and long shifts (nurses, doctors): an end-of-day routine.','The acupressure mat has viral potential.','Best margin of all kits: room for promotions.','No health claims on the massage gun.']},
+{id:'glute',cat:'Gym',name:'Glute & Lower-Body Kit',price:89,line:'Stronger glutes. Better performance.',hand:'Train harder, feel stronger',img:'img/kit-glute.jpg',by:'Khushi',main:['booty','ankleres','hipbelt','latex','gguide'],adds:['miniloops','sliders','kneepad','pweights'],
+ notes:['Works at home and at the gym.','Premium weights are heavy: freight surcharge tier.']},
+{id:'homeS',cat:'Gym',lvl:'Beginner',name:'Home Gym Starter Kit',price:89,line:'Simple to start, every day.',hand:'Your gym, anywhere',img:'img/kit-home.jpg',by:'Maxime',main:['pushboard','resB','sliders','gtrainer','rope','hguide'],adds:['miniloops','wwraps','ctowel'],
+ notes:['Pedal trainer: one piece, ready in seconds, feet held for sit-ups. Made for beginners.']},
+{id:'homeF',cat:'Gym',lvl:'Full body',name:'Home Gym Full-Body Kit',price:99,line:'The whole gym session, at home.',hand:'Your gym, anywhere',img:'img/kit-home.jpg',by:'Maxime',main:['pushboard','resA','sliders','gtrainer','rope','hguide'],adds:['miniloops','wwraps','ctowel'],
+ notes:['Tube set with door anchor and ankle straps: push, pull, legs and glutes.','Every block of a session: push (board), pull (tubes), core and legs (sliders), grip, cardio (rope).']},
+{id:'liftB',cat:'Gym',lvl:'Beginner',name:'Lifting Essentials Kit',price:69,line:'Your first serious lifting kit.',hand:'Lift heavier, safer',img:'img/kit-lifting.jpg',by:'Maxime',main:['belt','gripA','strapA','wwraps'],free:['sweat'],adds:['ankle','hooks','ctowel'],
+ notes:['Silicone grips (no calluses) and lasso straps (easy to learn): made for beginners.','Sweatbands offered: the kit feels bigger, the price already includes them.','Chalk removed: powder is a legal and quality risk without testing.']},
+{id:'liftA',cat:'Gym',lvl:'Advanced',name:'Lifting Pro Kit',price:89,line:'For heavy pulls and sweaty hands.',hand:'Lift heavier, safer',img:'img/kit-lifting.jpg',by:'Maxime',main:['belt','gripB','strapB','wwraps'],free:['sweat'],adds:['ankle','hooks','ctowel'],
+ notes:['Padded grip pads (hold when hands sweat) and figure-8 straps (maximum lock): for experienced lifters.','Sweatbands offered, included in the price.']},
+{id:'lifestyle',cat:'Lifestyle',name:'Lifestyle Kit',price:{bagA:69,bagB:99},line:'Your daily bag, ready to go.',hand:'Carry your style',img:'img/kit-lifestyle.jpg',by:'Maxime',main:[{o:'bag',d:'bagA'},'sweat','ctowel',{o:'drink',d:'bottle'},'socks2'],free:['pouch'],adds:[{o:'sock',d:'sockA'},'wwraps','shakerC'],
+ notes:['Pick your bag and your bottle: the kit adapts.','Two wet/dry pouches offered.','Tote version 41% margin, gym bag version 39%.']}];
+const SEP=[['pboard','Pilates'],['gsocks3','Pilates'],['sockPair','Pilates'],['sockB','Pilates'],['sockC','Pilates'],['toesep','Yoga'],['kneepad','Yoga'],['ymat','Yoga'],['abroller','Gym'],['shaker','Gym'],['pushhandles','Gym'],['pweights','Gym'],['strapB','Gym'],['gripB','Gym'],['acumat','Recovery'],['mgun','Recovery'],['foam','Recovery'],['massbelt','Recovery'],['bagB','Lifestyle'],['bottle','Lifestyle'],['shakerC','Lifestyle']];
+const SEPNOTE={abroller:'New supplier: $27 + $4 shipping from US stock, sold at $54.99.',pushhandles:'Ships from a US warehouse (no import duty).',bagB:'Priced at $53.99 to reach 30%.',sockC:'Cost ($8.26 a pair) to recheck with the supplier.',pweights:'Priced at $48.99 for 30%: a US supplier would make it cheaper.',gsocks3:'Pack of 3 for the design collections.',sockPair:'Single pair at $12.99; $9.99 as a kit add-on.'};
+
+const SPORTS=['All','Pilates','Yoga','Gym','Recovery','Lifestyle'];
+// product photos already in the repo (img/), by product
+const IMG={sockC:'ballerina-non-slip-socks',ankle:'cable-ankle-straps',rope:'cordless-weighted-jump-rope',pullbar:'doorway-pull-up-bar',shaker:'electric-shaker-bottle',sliders:'exercise-sliders',strapB:'figure-8-straps',sockB:'five-toe-grip-socks',sockA:'grip-socks',sockPair:'grip-socks',gsocks3:'grip-socks',gtrainer:'grip-trainer-with-counter',bagB:'gym-bag-with-shoe-compartment',sweat:'gym-sweatbands',bagA:'mini-gym-tote',gripB:'padded-grip-pads',strapA:'padded-lasso-straps',resB:'pedal-sit-up-trainer',pushboard:'push-up-board',resA:'resistance-tube-set-door-anchor',gripA:'silicone-lifting-grips',abroller:'smart-ab-roller',pboard:'pilates-reformer-board',sstrap:'stretching-strap',pball:'mini-pilates-ball',mcircle:'pilates-magic-circle',wweights:'wrist-weights',pguide:'pilates-guide',ymat:'yoga-mat',kneepad:'yoga-knee-pad',doorstr:'pilates-door-stretcher',hweights:'small-hand-weights',booty:'fabric-booty-bands',latex:'latex-resistance-band-set',mgun:'mini-massage-gun',mfoam:'mini-foam-roller',mballs:'massage-balls',mstick:'muscle-massage-stick',toesep:'yoga-toe-separators',acumat:'acupressure-mat',ctowel:'cooling-towel',tproller:'trigger-point-roller',coldpack:'cold-pack-wrap',loopstr:'loop-stretching-band',ankleres:'booty-ankle-resistance-band',hipbelt:'hip-thrust-belt',gguide:'glute-guide',miniloops:'mini-resistance-loops',pweights:'premium-matching-weights',hguide:'home-workout-guide',wwraps:'wrist-wraps',belt:'nylon-lifting-belt',chalk:'chalk-ball',hooks:'weightlifting-hooks',bottle:'water-bottle',overgrip:'racket-overgrips',yblocks:'yoga-blocks',ystrap:'yoga-strap',ycarry:'mat-carry-strap',yguide:'yoga-guide',ytowel:'non-slip-mat-towel',foam:'foam-roller',massbelt:'vibrating-massage-belt',pushhandles:'push-up-handles'};
+const pimg=id=>IMG[id]?'img/'+IMG[id]+'.jpg':null;
+const usd=x=>'$'+x.toFixed(2);
+const usd0=x=>'$'+Math.round(x);
+const US=new Set(['pushhandles','abroller']);
+const tot=(p,c,s,g,us)=>c+s+g+(us?0:.375*c)+.029*p+.3+.05*p;
+const solo=id=>{const[n,p,c,s]=P[id];return (p-tot(p,c,s,1,US.has(id)))/p};
+const calc=(ids,price,free=[],addFull=0)=>{const all=[...ids,...free].map(i=>P[i]),full=ids.map(i=>P[i]).reduce((a,x)=>a+x[1],0),cost=all.reduce((a,x)=>a+x[2],0),g=all.filter(x=>x[1]>0).length+free.length,
+ sh=all.map(x=>x[3]).sort((a,b)=>b-a),ship=sh[0]+.3*sh.slice(1).reduce((a,b)=>a+b,0),p=price??full*.85,t=tot(p,cost,ship,g);return{full:full+addFull,price:p,profit:p-t,m:(p-t)/p}};
+const kprice=k=>typeof k.price==='number'?k.price:k.price[ST[k.id].pick.bag];
+const kcalc=(k,extra=[])=>{const ex=extra.reduce((a,i)=>a+P[i][1]*.9,0);return calc([...mainIds(k),...extra],kprice(k)+ex,k.free||[])};
+const mk=m=>`<span class="m ${m>=.3?'ok':'bad'}">${Math.round(m*100)}%</span>`;
+let tab='kits',sport='All',open=null;
+const ST={};KITS.forEach(k=>{ST[k.id]={pick:{},on:new Set(),size:'M'};[...k.main,...k.adds].forEach(e=>{if(e.o)ST[k.id].pick[e.o]=e.d})});
+const idOf=(k,e)=>e.o?ST[k.id].pick[e.o]:e;
+const mainIds=k=>k.main.map(e=>idOf(k,e));
+const addIds=k=>k.adds.map(e=>idOf(k,e));
+const tints=['','b','p'];
+const tile=(src,i=0)=>`<div class="img ${tints[i%3]}">${src?`<img src="${src}" alt="" onerror="this.replaceWith('Image')">`:'Image'}</div>`;
+
+const save=(full,p)=>full>p+0.5?`<s>${usd(full)}</s>`:'';
+const kitCard=(k,i)=>{const c=kcalc(k);return `<button class="card" data-open="${k.id}">${tile(k.img,i)}${k.lvl?`<span class="lvl">${k.lvl}</span>`:''}<span class="cn">${k.name}</span><span class="meta">${k.main.length+(k.free||[]).length} pieces · ${k.line}</span><span class="pr"><b>${usd0(c.price)}</b>${save(c.full,c.price)}${mk(c.m)}</span></button>`};
+const prodCard=([id],i)=>{const x=P[id];return `<div class="card">${tile(pimg(id),i+1)}<span class="cn" style="font-size:15px">${x[0]}</span><span class="pr">${usd(x[1])}${mk(solo(id))}</span>${SEPNOTE[id]?`<span class="meta m" style="font-weight:400">${SEPNOTE[id]}</span>`:''}</div>`};
+
+const viewSport=()=>{const all=sport==='All',ks=KITS.filter(k=>all||k.cat===sport),ps=SEP.filter(s=>all||s[1]===sport);
+ return `<div class="hero"><div><span class="hand">Curated kits for every workout</span><h1>${all?'Shop all':sport}</h1></div></div>
+ <nav class="pills">${SPORTS.map(s=>`<button data-sport="${s}" aria-pressed="${s===sport}">${s}</button>`).join('')}<button disabled style="opacity:.55">Sport · coming soon</button></nav>
+ <div class="band"><span class="bh">${all?'All kits':'Kits'}</span><div class="grid">${ks.map(kitCard).join('')}</div></div>
+ <div class="band" style="background:var(--sand)"><span class="bh">${all?'All products':'Sold individually'}</span><div class="grid g4">${ps.map(prodCard).join('')}</div></div>`};
+
+const opt=(e,id)=>`<div class="opts">${O[e.o].v.map(v=>`<button data-pick="${e.o}" data-val="${v}" aria-pressed="${v===id}">${P[v][0]}</button>`).join('')}</div><div class="why">${O[e.o].why[id]}</div>`;
+const rowMain=(k,e,i)=>{const id=idOf(k,e),x=P[id];
+ const size=SIZES[id]?`<div class="opts">${SIZES[id].map(s=>`<button data-size="${s}" aria-pressed="${ST[k.id].size===s}">${s}</button>`).join('')}</div>`:'';
+ return `<div class="row">${tile(pimg(id),i)}<div><div class="n">${e.o?O[e.o].f+': <span style="font-weight:400">'+x[0]+'</span>':x[0]}</div>${x[5]?`<div class="d">${x[5]}</div>`:''}${e.o?opt(e,id):''}${size}</div><span class="v">${x[1]?usd(x[1]):'included'}</span></div>`};
+const rowFree=(id,i)=>{const x=P[id];return `<div class="row">${tile(pimg(id),i)}<div><div class="n">${x[0]}</div>${x[5]?`<div class="d">${x[5]}</div>`:''}</div><span class="v gift">Free gift</span></div>`};
+const rowAdd=(k,e,i)=>{const id=idOf(k,e),x=P[id],on=ST[k.id].on.has(e.o||e);
+ return `<label class="row a">${tile(pimg(id),i+1)}<div><div class="n">${x[0]}</div>${x[5]?`<div class="d">${x[5]}</div>`:''}${x[3]>=15?'<div class="heavy">Heavy item: shipping surcharge</div>':''}${e.o?opt(e,id):''}</div><span class="v"><input type="checkbox" data-add="${e.o||e}" ${on?'checked':''} aria-label="Add ${x[0]}"> +${usd(x[1]*.9)}</span></label>`};
+
+const viewKit=()=>{const k=KITS.find(x=>x.id===open),s=ST[k.id],b=kcalc(k),sel=k.adds.filter(e=>s.on.has(e.o||e)).map(e=>idOf(k,e)),a=kcalc(k,sel);
+ const sib=KITS.filter(x=>x.cat===k.cat&&x.id!==k.id&&x.lvl&&k.lvl&&x.name.split(' ')[0]===k.name.split(' ')[0]);
+ return `<button class="back" data-back>← ${sport==='All'?'Shop all':k.cat}</button>
+ <div class="kv"><div class="side">${tile(k.img,1)}<span class="hand">${k.hand} ♡</span></div>
+ <div><div class="kt"><span class="meta">${k.cat}${k.lvl?' · '+k.lvl:''}</span><h1 style="margin-top:4px">${k.name}</h1><p class="meta" style="margin-top:6px">${k.line}</p>
+  <div class="price"><b>${usd0(b.price)}</b>${save(b.full,b.price)}</div>
+  ${sib.length?`<div class="opts" style="margin-top:14px">${[k,...sib].sort((x,y)=>kprice(x)-kprice(y)).map(x=>`<button data-open="${x.id}" aria-pressed="${x.id===k.id}">${x.lvl} · ${usd0(kprice(x))}</button>`).join('')}</div>`:''}</div>
+  <div class="panel"><span class="bh">Main kit</span>${k.main.map((e,i)=>rowMain(k,e,i)).join('')}${(k.free||[]).map((id,i)=>rowFree(id,i+k.main.length)).join('')}</div>
+  <div class="panel" style="background:var(--sand)"><span class="bh">Add-ons</span>${k.adds.map((e,i)=>rowAdd(k,e,i)).join('')}</div>
+  <div class="total"><span>Total</span><b>${usd(a.price)}</b></div>
+  <div class="tm">Margin: kit ${Math.round(b.m*100)}% (${usd(b.profit)}) · with selected add-ons ${Math.round(a.m*100)}% (${usd(a.profit)}) · by ${k.by}</div>
+  <div class="notes">${k.notes.map(n=>`<p>· ${n}</p>`).join('')}</div>
+ </div></div>`};
+
+const viewNumbers=()=>`<div class="hero"><div><span class="hand">Are our kits worth it?</span><h1>Numbers</h1><p>Every kit passes the 30% rule, with and without add-ons. Same formula as the Product Research Tool, with one parcel per kit.</p></div></div>
+ <div class="scroll"><table><thead><tr><th>Kit</th><th>Sport</th><th>By</th><th class="n">Price</th><th class="n">Kit margin</th><th class="n">With all add-ons</th></tr></thead><tbody>
+ ${KITS.map(k=>{const b=kcalc(k),a=kcalc(k,addIds(k));return `<tr><td>${k.name}</td><td>${k.cat}</td><td>${k.by}</td><td class="n">${usd0(b.price)}</td><td class="n ${b.m>=.3?'ok':'bad'}">${Math.round(b.m*100)}% · ${usd(b.profit)}</td><td class="n ${a.m>=.3?'ok':'bad'}">${Math.round(a.m*100)}% · ${usd(a.profit)}</td></tr>`}).join('')}</tbody></table></div>
+ <div class="scroll" style="margin-top:22px"><table><thead><tr><th>Sold individually</th><th>Sport</th><th class="n">Price</th><th class="n">Margin alone</th><th>Note</th></tr></thead><tbody>
+ ${SEP.map(([id,c])=>{const x=P[id],m=solo(id);return `<tr><td>${x[0]}${x[4]?' <span class="meta">(est.)</span>':''}</td><td>${c}</td><td class="n">${usd(x[1])}</td><td class="n ${m>=.3?'ok':'bad'}">${Math.round(m*100)}%</td><td class="meta">${SEPNOTE[id]||''}</td></tr>`}).join('')}</tbody></table></div>
+ <p class="foot">Tool formula: cost + shipping + $1 branding per item + 37.5% duty on cost + 2.9% + $0.30 payment fees + 5% refunds. Kits: fixed round price, one parcel (heaviest shipping + 30% of the others), free gifts counted as cost. Add-ons at 10% off. "(est.)" = web estimate, to confirm with suppliers.</p>`;
+
+const app=document.getElementById('app');
+const render=()=>{app.innerHTML=tab==='numbers'?viewNumbers():open?viewKit():viewSport();document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab))};
+render();
+document.getElementById('team').addEventListener('change',e=>document.body.classList.toggle('team',e.target.checked));
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.tab){tab=d.tab;open=null;render()}
+ else if(d.sport){sport=d.sport;render()}
+ else if(d.open){open=d.open;render();scrollTo(0,0)}
+ else if('back' in d){open=null;render()}
+ else if(d.pick){e.preventDefault();ST[open].pick[d.pick]=d.val;render()}
+ else if(d.size){ST[open].size=d.size;render()}});
+document.addEventListener('change',e=>{const a=e.target.dataset.add;if(!a)return;const s=ST[open].on;e.target.checked?s.add(a):s.delete(a);render()});
+}
+</script>
+</body>
+</html>
